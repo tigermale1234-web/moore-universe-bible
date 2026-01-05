@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #141311;
+  --foreground: #fdf9f3;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Crimson Pro', Georgia, serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f1d1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5c4429;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7c5e3c;
+}
+
+/* Magical glow effects */
+.glow-mystic {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3),
+              0 0 40px rgba(139, 92, 246, 0.1);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212, 188, 124, 0.3),
+              0 0 40px rgba(212, 188, 124, 0.1);
+}
+
+/* Parchment texture overlay */
+.parchment-texture {
+  position: relative;
+}
+
+.parchment-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Wizard speech bubble */
+.wizard-bubble {
+  position: relative;
+  background: linear-gradient(135deg, #2d2a26 0%, #1f1d1a 100%);
+  border: 1px solid #5c4429;
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.wizard-bubble::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 24px;
+  border-width: 12px;
+  border-style: solid;
+  border-color: transparent #5c4429 transparent transparent;
+}
+
+.wizard-bubble::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 25px;
+  border-width: 11px;
+  border-style: solid;
+  border-color: transparent #2d2a26 transparent transparent;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply px-6 py-3 bg-mystic-600 hover:bg-mystic-700 text-white font-medium rounded-lg transition-all duration-200;
+  @apply shadow-lg hover:shadow-xl hover:-translate-y-0.5;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-tome-700 hover:bg-tome-600 text-parchment-100 font-medium rounded-lg transition-all duration-200;
+  @apply border border-tome-600;
+}
+
+.btn-ghost {
+  @apply px-4 py-2 text-parchment-300 hover:text-parchment-100 hover:bg-ink-800 rounded-lg transition-colors;
+}
+
+/* Card styles */
+.card {
+  @apply bg-ink-800 border border-tome-800 rounded-xl p-6;
+  @apply transition-all duration-200 hover:border-tome-600;
+}
+
+.card-elevated {
+  @apply card shadow-xl;
+  background: linear-gradient(135deg, #1f1d1a 0%, #141311 100%);
+}
+
+/* Input styles */
+.input {
+  @apply w-full px-4 py-3 bg-ink-900 border border-tome-800 rounded-lg;
+  @apply text-parchment-100 placeholder-parchment-500;
+  @apply focus:outline-none focus:border-mystic-500 focus:ring-1 focus:ring-mystic-500;
+  @apply transition-colors;
+}
+
+/* Tag/chip styles */
+.tag {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  @apply bg-tome-800 text-parchment-300 border border-tome-700;
+}
+
+.tag-mystic {
+  @apply bg-mystic-900/50 text-mystic-300 border-mystic-700;
+}
+
+/* Progress steps */
+.step-indicator {
+  @apply w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium;
+  @apply transition-all duration-300;
+}
+
+.step-indicator.active {
+  @apply bg-mystic-600 text-white glow-mystic;
+}
+
+.step-indicator.completed {
+  @apply bg-green-600 text-white;
+}
+
+.step-indicator.pending {
+  @apply bg-ink-800 text-parchment-500 border border-tome-700;
+}
+
+/* Loading shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #1f1d1a 25%, #2d2a26 50%, #1f1d1a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Dropzone */
+.dropzone {
+  @apply border-2 border-dashed border-tome-700 rounded-xl p-12;
+  @apply flex flex-col items-center justify-center;
+  @apply transition-all duration-200 cursor-pointer;
+  @apply hover:border-mystic-500 hover:bg-mystic-900/10;
+}
+
+.dropzone.active {
+  @apply border-mystic-500 bg-mystic-900/20;
+}
