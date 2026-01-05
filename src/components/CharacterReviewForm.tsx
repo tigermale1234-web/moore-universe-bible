@@ -174,7 +174,7 @@ function CharacterCard({
                 value={character.height || ''}
                 onChange={(e) => updateField('height', e.target.value)}
                 className="input"
-                placeholder="e.g., 5'8\""
+                placeholder="e.g., 5'8"
               />
             </div>
             <div>
